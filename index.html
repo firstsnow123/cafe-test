@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7fbfa">
+  <meta name="description" content="바다 여행 중 느긋하게 쉬어가는 카페, 소금바람 소개 페이지">
+  <title>소금바람 | 바다 곁의 작은 휴식</title>
+  <style>
+    :root { --ink:#173d46; --sea:#216d7b; --dark:#144c5a; --light:#edf6f5; --line:#d7e4e4; --white:#fff; --muted:#536c70; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:95px; }
+    body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; background:var(--white); color:var(--ink); font-size:18px; line-height:1.65; word-break:keep-all; }
+    h1,h2,h3,p,figure { margin:0; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid #e3a93a; outline-offset:5px; }
+    .wrap { width:min(1160px,calc(100% - 64px)); margin:auto; }
+    header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+    .nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:850; font-size:24px; letter-spacing:-.06em; }
+    .brand-mark { width:28px; height:28px; flex:none; position:relative; border-radius:50%; overflow:hidden; background:var(--sea); }
+    .brand-mark::before,.brand-mark::after { content:""; position:absolute; width:42px; height:18px; left:-9px; border:2px solid white; border-radius:50%; transform:rotate(-15deg); }
+    .brand-mark::before { top:10px; }.brand-mark::after { top:17px; }
+    nav { display:flex; gap:24px; font-size:16px; font-weight:700; }
+    nav a:hover { color:var(--sea); text-decoration:underline; text-underline-offset:6px; }
+    .hero { background:#f3f9f8; padding:42px 0 52px; }
+    .hero-inner { display:grid; grid-template-columns:.9fr 1.15fr; align-items:center; gap:46px; }
+    .eyebrow { font-size:16px; color:var(--sea); font-weight:800; margin-bottom:14px; }
+    h1 { font-size:clamp(3rem,6vw,5rem); line-height:1.06; font-weight:850; letter-spacing:-.08em; color:var(--dark); }
+    .lead { font-size:clamp(1.22rem,2.1vw,1.55rem); line-height:1.5; letter-spacing:-.04em; font-weight:750; margin:20px 0 12px; }
+    .intro { color:var(--muted); max-width:32ch; margin-bottom:28px; }
+    .button { display:inline-flex; min-height:56px; align-items:center; justify-content:center; padding:14px 34px; background:var(--sea); color:white; font-size:19px; font-weight:800; border-radius:8px; transition:background .15s; }
+    .button:hover { background:var(--dark); }
+    .hero .button { min-height:68px; min-width:220px; padding:18px 38px; font-size:22px; }
+    #menu { scroll-margin-top:8px; }
+    .photo { position:relative; overflow:hidden; background:#d8dddd; display:grid; place-items:center; }
+    .photo .placeholder { padding:12px; text-align:center; color:#465457; font-size:16px; font-weight:700; }
+    .photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .photo img[hidden] { display:none; }
+    .hero-photo { aspect-ratio: 4 / 3; border-radius:12px; }
+    .section { padding:72px 0; }
+    h2 { font-size:clamp(1.95rem,4vw,2.65rem); letter-spacing:-.065em; color:var(--dark); line-height:1.3; }
+    .section-head { margin-bottom:28px; }
+    .section-head p { color:var(--muted); margin-top:7px; }
+    .menu-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+    .menu-card { border-radius:12px; border:1px solid var(--line); overflow:hidden; background:white; }
+    .menu-photo { aspect-ratio: 6 / 5; }
+    .menu-text { padding:22px 22px 24px; display:flex; flex-direction:column; gap:7px; }
+    .menu-text h3 { font-size:23px; line-height:1.3; letter-spacing:-.04em; }
+    .menu-text p { color:var(--muted); font-size:17px; }
+    .price { color:var(--sea); font-size:24px; font-weight:850; font-variant-numeric:tabular-nums; margin-top:4px; }
+    .visit { background:var(--light); }
+    .visit-inner { display:grid; grid-template-columns:1fr 1.5fr; gap:40px; }
+    .visit-intro { color:var(--muted); margin-top:12px; }
+    .info { background:#fff; border-radius:12px; padding:6px 26px; margin:0; }
+    .info > div { display:grid; grid-template-columns:110px 1fr; gap:14px; padding:19px 0; border-bottom:1px solid var(--line); }
+    .info > div:last-child { border-bottom:0; }
+    dt { font-weight:800; color:var(--dark); } dd { margin:0; font-weight:600; }
+    footer { background:var(--dark); color:#dcebea; padding:28px 0; font-size:15px; }
+    footer strong { display:block; font-size:21px; color:white; margin-bottom:5px; }
+    @media(max-width:760px) {
+      .wrap { width:calc(100% - 40px); }
+      .nav { min-height:64px; gap:12px; } .brand { font-size:22px; gap:7px; } .brand-mark { width:25px; height:25px; }
+      nav { font-size:15px; gap:16px; }
+      html { scroll-padding-top:78px; }
+      .hero { padding:24px 0 34px; }
+      .hero-inner { grid-template-columns:1fr; gap:26px; }
+      .hero-photo { aspect-ratio:16/10; grid-row:1; }
+      h1 { font-size:3rem; }
+      .eyebrow { margin-bottom:8px; }
+      .lead { font-size:1.35rem; margin:15px 0 8px; } .intro { margin-bottom:20px; }
+      .button { width:100%; }
+      .section { padding:42px 0; } .section-head { margin-bottom:22px; }
+      .menu-grid { grid-template-columns:1fr; gap:14px; }
+      .menu-card { display:grid; grid-template-columns:112px minmax(0,1fr); }
+      .menu-photo { aspect-ratio:auto; min-height:132px; }
+      .menu-text { padding:15px 14px; gap:5px; }
+      .menu-text h3 { font-size:20px; } .menu-text p { font-size:16px; } .price { font-size:21px; margin-top:0; }
+      .visit-inner { grid-template-columns:1fr; gap:22px; } .info { padding:6px 18px; } .info > div { grid-template-columns:80px 1fr; gap:10px; font-size:17px; }
+    }
+    @media(max-width:340px) { .wrap { width:calc(100% - 28px); } nav { gap:10px; } .menu-card { grid-template-columns:94px 1fr; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
+    /* 손글씨 느낌의 제목과 메뉴 이름 */
+    .brand, h1, h2, h3, .lead, footer strong {
+      font-family: "나눔손글씨 왼손잡이도 예뻐", "Nanum Handwriting", "Apple SD Gothic Neo", "Malgun Gothic", cursive, sans-serif;
+      letter-spacing: -.025em;
+    }
+    /* 손글씨는 실제 글자 높이가 작아 보이므로 가독성을 위해 보정 */
+    .brand { font-size:30px; }
+    h1 { font-size:clamp(3.7rem,7vw,5.8rem); }
+    h2 { font-size:clamp(2.4rem,4.8vw,3.2rem); }
+    .lead { font-size:clamp(1.5rem,2.6vw,1.85rem); }
+    .menu-text h3 { font-size:29px; }
+    footer strong { font-size:26px; }
+    .menu-emoji { display:inline-block; font-size:.72em; margin-right:6px; font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif; }
+    @media(max-width:760px) {
+      .brand { font-size:28px; }
+      h1 { font-size:3.9rem; }
+      .lead { font-size:1.65rem; }
+      .menu-text h3 { font-size:26px; }
+    }
+    /* 휴대폰에서도 한눈에 보이는 중앙 정렬 첫 화면 */
+    .hero { padding:24px 0 38px; }
+    .hero-inner { display:flex; flex-direction:column; gap:20px; text-align:center; }
+    .hero-banner { width:100%; min-height:350px; position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden; border-radius:16px; }
+    .hero-photo { position:absolute; inset:0; aspect-ratio:auto; border-radius:0; z-index:-2; }
+    .hero-photo img { object-position:center 52%; }
+    .hero-photo .placeholder { position:absolute; bottom:6px; left:0; right:0; padding:8px; font-size:14px; }
+    .hero-banner::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(20,76,90,.15),rgba(12,48,58,.56)); }
+    .hero-copy { width:100%; padding:28px 16px; text-shadow:0 2px 12px rgba(10,40,48,.6); }
+    .hero-copy h1 { display:flex; justify-content:center; align-items:center; gap:14px; color:white; }
+    .title-emoji { font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif; font-size:.48em; line-height:1; flex:none; }
+    .hero-copy .lead { color:white; margin:12px 0 0; }
+    .hero-details { width:100%; display:flex; align-items:center; flex-direction:column; gap:14px; }
+    .hero-details .intro { max-width:45ch; margin:0; }
+    .quick-info { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 22px; color:var(--dark); font-size:16px; font-weight:750; }
+    .quick-info span { display:inline-flex; gap:5px; align-items:center; }
+    .hero .menu-cta { width:min(100%,340px); min-height:64px; min-width:0; padding:16px 32px; border-radius:999px; gap:10px; background:linear-gradient(135deg,#348b99,var(--sea) 65%,var(--dark)); color:white; box-shadow:0 6px 0 #144c5a,0 10px 18px rgba(20,76,90,.18); border:1px solid #ffffff60; font-size:22px; transition:transform .15s,box-shadow .15s,background .15s; }
+    .hero .menu-cta:hover { background:var(--dark); transform:translateY(-2px); box-shadow:0 8px 0 #103c48,0 12px 20px #144c5a24; }
+    .hero .menu-cta:active { transform:translateY(4px); box-shadow:0 2px 0 #144c5a; }
+    .menu-text h3 { font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; font-size:23px; font-weight:800; letter-spacing:-.045em; }
+    .menu-emoji { font-size:.8em; }
+    @media(max-width:760px) {
+      .hero { padding:16px 0 28px; }
+      .hero-inner { gap:15px; }
+      .hero-banner { min-height:220px; border-radius:12px; }
+      .hero-copy { padding:22px 8px; }
+      .hero-copy h1 { gap:8px; font-size:3.9rem; }
+      .hero-copy .lead { font-size:1.65rem; margin:10px 0 0; }
+      .hero-details { gap:11px; }
+      .hero-details .intro { font-size:17px; }
+      .quick-info { flex-direction:column; align-items:center; gap:5px; font-size:15px; }
+      .hero .menu-cta { width:100%; min-height:62px; }
+      .menu-text h3 { font-size:20px; }
+    }
+    @media(max-width:350px) {
+      .hero-copy h1 { font-size:3.3rem; gap:5px; }
+      .quick-info { font-size:14px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .hero .menu-cta { transition:none; } }
+    /* 앤티크 금속 서랍 손잡이 모양의 메뉴 버튼 */
+    .hero .menu-cta {
+      position:relative; isolation:isolate; width:min(100%,330px); min-height:76px;
+      padding:8px 25px; border:0; border-radius:12px; background:transparent;
+      box-shadow:none; color:#253e42; transform:none;
+    }
+    .hero .menu-cta::before,.hero .menu-cta::after {
+      content:""; position:absolute; top:50%; width:58px; height:58px; z-index:-1;
+      transform:translateY(-50%) rotate(45deg); border-radius:34% 44% 34% 44%;
+      background:
+        radial-gradient(circle at 50% 50%,#75552d 0 3%,#f7e6b6 4% 7%,#775529 8% 9%,transparent 10%),
+        radial-gradient(circle at 50% 50%,#d7bd82 0 24%,#89632f 25% 28%,#f4e3b3 29% 34%,#a98245 35% 40%,#f1dba0 41% 53%,#98723b 54% 59%,#e3c58a 60% 70%,#a17b40 71% 100%);
+      border:1px solid #8c6b39;
+      box-shadow:inset 1px 1px 3px #fff2c7,inset -2px -2px 4px #79562a,0 4px 5px #163d4640;
+    }
+    .hero .menu-cta::before { left:2px; }
+    .hero .menu-cta::after { right:2px; }
+    .handle-grip {
+      width:100%; min-height:55px; display:flex; align-items:center; justify-content:center; gap:13px;
+      position:relative; border-radius:15px 24px 24px 15px / 24px 24px 24px 24px;
+      padding:9px 14px; border:2px solid #a88142;
+      background:
+        repeating-linear-gradient(0deg,#ffffff0c 0 1px,#6a4c2410 1px 2px),
+        linear-gradient(180deg,#fff2c9 0%,#e4c68a 17%,#b39152 42%,#e9d19e 52%,#d5b574 75%,#957039 100%);
+      box-shadow:inset 0 2px 2px #fff9e6,inset 0 -3px 3px #79572f90,0 5px 0 #856132,0 8px 9px #173d4655;
+      text-shadow:0 1px 0 #ffedb5; color:#273a3d; letter-spacing:.035em;
+      transition:transform .15s,box-shadow .15s;
+    }
+    .handle-grip::before { content:""; position:absolute; inset:5px 7px; border-radius:18px; border:1px solid #f7e4b5b0; pointer-events:none; }
+    .handle-ornament { color:#735425; font:26px/1 Georgia,serif; flex:none; }
+    .handle-ornament-right { transform:scaleX(-1); }
+    .hero .menu-cta:hover { background:transparent; color:#273a3d; transform:none; box-shadow:none; }
+    .hero .menu-cta:hover .handle-grip { transform:translateY(-1px); box-shadow:inset 0 2px 2px #fff9e6,inset 0 -3px 3px #79572f90,0 6px 0 #856132,0 9px 11px #173d4655; }
+    .hero .menu-cta:active { background:transparent; transform:none; box-shadow:none; }
+    .hero .menu-cta:active .handle-grip { transform:translateY(4px); box-shadow:inset 0 2px 2px #fff9e6,inset 0 -3px 3px #79572f90,0 1px 0 #856132,0 3px 4px #173d4655; }
+    @media(max-width:760px) { .hero .menu-cta { width:min(100%,330px); min-height:76px; font-size:22px; } }
+    @media(max-width:350px) { .hero .menu-cta { padding-inline:20px; } .handle-grip { gap:8px; } }
+    /* 사진 위 글자 없이 배치하고 모든 메뉴를 3열 4행으로 정렬 */
+    .hero-copy { padding:4px 0 2px; text-shadow:none; }
+    .hero-copy h1 { color:var(--dark); }
+    .hero-copy .lead { color:var(--sea); }
+    .hero-gallery { display:grid; grid-template-columns:1.45fr 1fr; width:100%; gap:12px; }
+    .hero-picture { height:clamp(200px,29vw,360px); border-radius:14px; }
+    .hero-picture img { object-position:center; }
+    .hero .vintage-cta { width:min(100%,330px); aspect-ratio:2.65; min-height:0; padding:0; position:relative; isolation:isolate; border:0; border-radius:10px; background:transparent; color:#fff5df; text-shadow:0 2px 3px #1c2733; filter:drop-shadow(0 3px 3px #173d4628); transform:none; box-shadow:none; }
+    .hero .vintage-cta::before { position:absolute; inset:0; width:100%; height:100%; transform:none; border:0; border-radius:0; box-shadow:none; background:none; mix-blend-mode:multiply; }
+    .hero .vintage-cta::after { display:none; }
+    .hero .vintage-cta:hover { background:transparent; color:#fff5df; transform:translateY(-3px); filter:drop-shadow(0 6px 5px #173d4639); }
+    .hero .vintage-cta:active { transform:translateY(5px) scale(.97); }
+    .handle-text { font-weight:850; letter-spacing:.06em; font-size:23px; position:relative; z-index:1; margin-top:1px; }
+    .hero .vintage-cta.is-moving { animation:handle-press .42s ease-in-out both; }
+    @keyframes handle-press { 0% {transform:translateY(0)} 30% {transform:translateY(7px) scale(.96) rotate(-1deg)} 65% {transform:translateY(-4px) scale(1.02) rotate(1deg)} 100% {transform:translateY(0) scale(1)} }
+    .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .menu-card { display:flex; flex-direction:column; min-width:0; }
+    .menu-photo { aspect-ratio:1; min-height:0; }
+    .menu-text { padding:17px 14px; gap:6px; text-align:center; flex:1; justify-content:center; }
+    .menu-text h3 { font-size:21px; line-height:1.4; overflow-wrap:anywhere; }
+    .menu-text .price { font-size:21px; margin-top:0; }
+    .alternate { font-size:14px; color:var(--muted); }
+    .empty-menu .menu-text h3 { color:var(--muted); }
+    .empty-menu .price { font-size:15px; color:var(--muted); }
+    @media(max-width:760px) {
+      .hero-gallery { gap:7px; grid-template-columns:1.45fr 1fr; }
+      .hero-picture { height:clamp(140px,37vw,230px); border-radius:9px; }
+      .hero-copy h1 { font-size:3.5rem; }
+      .hero-copy .lead { font-size:1.55rem; }
+      .hero .vintage-cta { width:min(100%,300px); min-height:0; padding:0; }
+      .handle-text { font-size:21px; }
+      .menu-grid { gap:8px; }
+      .menu-card { border-radius:9px; }
+      .menu-text { padding:9px 5px; gap:5px; }
+      .menu-text h3 { font-size:15px; word-break:normal; }
+      .menu-emoji { margin-right:3px; }
+      .menu-text .price { font-size:16px; }
+      .alternate,.empty-menu .price { font-size:12px; }
+      .menu-photo .placeholder { font-size:13px; padding:4px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .hero .vintage-cta.is-moving { animation:none; } }
+    /* Single photo, brass nameplate and four-column menu */
+    .hero-gallery { grid-template-columns:1fr; }
+    .hero-picture { height:clamp(200px,42vw,480px); }
+    .hero .vintage-cta {
+      width:min(100%,330px); min-height:82px; aspect-ratio:auto;
+      padding:12px 32px; border:2px solid #99784e; border-radius:13px;
+      --plate:radial-gradient(circle at 15px 15px,#fff1c9 0 2px,#ad8956 4px,#725131 6px,transparent 7px),
+        radial-gradient(circle at calc(100% - 15px) 15px,#fff1c9 0 2px,#ad8956 4px,#725131 6px,transparent 7px),
+        radial-gradient(circle at 15px calc(100% - 15px),#fff1c9 0 2px,#ad8956 4px,#725131 6px,transparent 7px),
+        radial-gradient(circle at calc(100% - 15px) calc(100% - 15px),#fff1c9 0 2px,#ad8956 4px,#725131 6px,transparent 7px),
+        repeating-linear-gradient(0deg,#fff5d518 0 1px,#7658340c 1px 2px),
+        linear-gradient(165deg,#f5e5c4 0%,#c4a878 40%,#e4cea2 65%,#ab8657 100%);
+      background:var(--plate); color:#503a20; text-shadow:0 1px 0 #fff4d8;
+      box-shadow:inset 0 0 0 2px #fbe9c5,inset 0 0 0 5px #90704999,0 5px 0 #8c6b44,0 9px 15px #513a2e30;
+      filter:none; transition:transform .18s,box-shadow .18s;
+    }
+    .hero .vintage-cta::before,.hero .vintage-cta::after { display:none; }
+    .hero .vintage-cta .handle-text {
+      display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+      min-height:51px; margin:0; color:inherit; padding:5px 7px;
+      border:3px double #876844; border-radius:7px;
+      background:linear-gradient(180deg,#b99a6c,#ebd6b0 28%,#d9bd90 80%,#b39365);
+      box-shadow:inset 0 2px 4px #64451e60,0 1px 1px #fff1cc;
+    }
+    .handle-text::before,.handle-text::after { content:"❧"; font-family:Georgia,serif; font-size:.82em; color:#7b5831; }
+    .handle-text::before { transform:scaleX(-1); }
+    .hero .vintage-cta:hover { background:var(--plate); color:#503a20; transform:translateY(-2px); filter:none; box-shadow:inset 0 0 0 2px #fbe9c5,inset 0 0 0 5px #90704999,0 7px 0 #8c6b44,0 12px 14px #513a2e30; }
+    .hero .vintage-cta:active { background:var(--plate); transform:translateY(5px) scale(.98); box-shadow:inset 0 0 0 2px #fbe9c5,0 1px 0 #8c6b44; }
+    .menu-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .menu-text .pending-price { font-size:15px; font-weight:600; color:var(--muted); }
+    .cafe-scenes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .cafe-scene { aspect-ratio:4/3; min-height:0; border-radius:12px; }
+    .cafe-scene img { width:100%; height:100%; object-fit:cover; }
+    @media(max-width:760px) {
+      .hero-gallery { grid-template-columns:1fr; }
+      .hero-picture { height:clamp(190px,54vw,330px); }
+      .hero .vintage-cta { min-height:78px; padding:10px 28px; }
+      .menu-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+      .menu-text { padding:8px 3px; }
+      .menu-text h3 { font-size:14px; line-height:1.35; }
+      .menu-text .price { font-size:13px; }
+      .menu-text .pending-price { font-size:11px; }
+      .cafe-scenes { gap:6px; }
+      .cafe-scene { border-radius:7px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand" aria-label="소금바람 첫 화면"><span class="brand-mark" aria-hidden="true"></span>소금바람</a>
+      <nav aria-label="페이지 메뉴"><a href="#menu">메뉴</a><a href="#visit">방문 안내</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="title-emoji" aria-hidden="true">🌊</span><span>소금바람</span><span class="title-emoji" aria-hidden="true">🐚</span></h1>
+          <p class="lead">바다를 담은 한 잔, 여유로운 하루.</p>
+        </div>
+        <div class="hero-gallery" aria-label="소금바람 카페 내부 사진">
+          <figure class="photo hero-picture"><img src="images/cafe.jpg" alt="큰 창으로 바다가 보이는 나무톤 카페" onerror="this.hidden=true"></figure>
+        </div>
+        <div class="hero-details">
+          <p class="intro">바다가 보이는 창가에서 커피와 디저트를 즐기며 쉬어가세요.</p>
+          <div class="quick-info" aria-label="카페 위치 및 운영 시간">
+            <span><strong>📍</strong> 강릉 경포해변 근처</span>
+            <span><strong>🕙</strong> 오전 10시 ~ 오후 9시 · 화요일 휴무</span>
+          </div>
+          <a class="button menu-cta vintage-cta" href="#menu"><span class="handle-text">메뉴 보기</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="menu-title">대표 메뉴</h2>
+          <p>대표 메뉴 12가지</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu1.jpg" alt="소금 크림라떼" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>소금 크림라떼</h3><span class="price">6,500원</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu2.jpg" alt="바다빛 레몬에이드" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>바다빛 레몬에이드</h3><span class="price">6,000원</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu3.jpg" alt="버터 소금빵" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>버터 소금빵</h3><span class="price">3,800원</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu4.jpg" alt="아이스 아메리카노" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>아이스 아메리카노</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu5.jpg" alt="카페라떼" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>카페라떼</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu6.jpg" alt="바스크 치즈케이크" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>바스크 치즈케이크</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu7.jpg" alt="블루베리 크로플" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>블루베리 크로플</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu8.jpg" alt="크림 커피" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>크림 커피</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu9.jpg" alt="카라멜 마키아토" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>카라멜 마키아토</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu10.jpg" alt="레몬차" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>레몬차</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu11.jpg" alt="에그타르트" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>에그타르트</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+          <article class="menu-card">
+            <figure class="photo menu-photo"><span class="placeholder">사진 준비 중</span><img src="images/menu12.jpg" alt="딸기 디저트" loading="lazy" onerror="this.hidden=true"></figure>
+            <div class="menu-text"><h3>딸기 디저트</h3><span class="price pending-price">[확인 필요]</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section cafe-gallery-section" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="gallery-title">카페 둘러보기</h2></div>
+        <div class="cafe-scenes">
+          <figure class="photo cafe-scene"><img src="images/cafe2.png" alt="소금바람 카페 풍경 1" loading="lazy"></figure>
+          <figure class="photo cafe-scene"><img src="images/cafe3.jpg" alt="소금바람 카페 풍경 2" loading="lazy"></figure>
+          <figure class="photo cafe-scene"><img src="images/cafe4.jpg" alt="소금바람 카페 풍경 3" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-inner">
+        <div><h2 id="visit-title">방문 안내</h2><p class="visit-intro">주말 바다 여행 중 편안히 쉬어가세요.</p></div>
+        <dl class="info">
+          <div><dt>영업시간</dt><dd>오전 10시 ~ 오후 9시</dd></div>
+          <div><dt>휴무일</dt><dd>매주 화요일</dd></div>
+          <div><dt>위치</dt><dd>강릉 경포해변 근처</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>소금바람</strong>교육용 가상 카페입니다. 메뉴, 가격 및 운영 정보는 실습용 예시입니다.</div></footer>
+  <script>
+    const menuButton = document.querySelector('.vintage-cta');
+    menuButton.addEventListener('click', function(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (menuButton.classList.contains('is-moving')) return;
+      menuButton.classList.add('is-moving');
+      window.setTimeout(() => {
+        menuButton.classList.remove('is-moving');
+        if (window.location.hash !== '#menu') history.pushState(null, '', '#menu');
+        document.getElementById('menu').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+      }, reduced ? 0 : 420);
+    });
+  </script>
+</body>
+</html>
